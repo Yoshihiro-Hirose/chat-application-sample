@@ -30,13 +30,13 @@ Node.js v24 で動作を確認しています。
 1. `.env.local` に `AUTH_SECRET` を設定します（未作成の場合）。
 
    ```bash
-   npx auth secret
+   node -e "require('fs').appendFileSync('.env.local', 'AUTH_SECRET=' + require('crypto').randomBytes(32).toString('base64') + '\n')"
    ```
 
 2. 依存パッケージをインストールします。
 
    ```bash
-   npm install
+   npm ci
    ```
 
 3. 開発サーバーを起動します。
